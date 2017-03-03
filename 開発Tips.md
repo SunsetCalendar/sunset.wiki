@@ -136,6 +136,10 @@ https://github.com/pepabo-mobile-app-training/turmeric/pull/11
 
 <img width="658" alt="2016-10-07 16 23 07" src="https://cloud.githubusercontent.com/assets/13099942/19181800/6156cb58-8caa-11e6-8f50-964a1bec7fc9.png">
 
+## mergepbx について
+プロジェクトファイルのコンフリクトを解消してくれる有能なコマンドですが, この結果が正しいかどうかはこちらの意思に左右されるので, 結果は必ずしも正しいものであるとは言えません。
+そのため, 開発時にあるコンポーネントが消えることも考えられますので, 気をつけながらレビューしましょう。
+
 ## Tips
 
 ### Viewのマージン設定について
