@@ -140,6 +140,38 @@ https://github.com/pepabo-mobile-app-training/turmeric/pull/11
 プロジェクトファイルのコンフリクトを解消してくれる有能なコマンドですが, この結果が正しいかどうかはこちらの意思に左右されるので, 結果は必ずしも正しいものであるとは言えません。
 そのため, 開発時にあるコンポーネントが消えることも考えられますので, 気をつけながらレビューしましょう。
 
+## 外部パッケージのビルドによってCIに時間がかかった 
+### 原因
+carthageによって導入されたパッケージのビルドを毎回しているので、遅かった
+
+### 対策
+bitrise側でキャッシュを使うように設定した
+- carthageのステップ前に`cache:pull`, ステップ後に`cache:push`で解決
+
+## Xcodeのテストが何事もなく終了する
+- ログ (UITestで落ちてる？) 
+```
+All tests
+Test Suite sunsetTests.xctest started
+sunsetTests
+    ✓ testExample (0.001 seconds)
+    ◷ testPerformanceExample measured (0.000 seconds)
+    ✓ testPerformanceExample (0.403 seconds)
+
+
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.403 (0.405) seconds
+
+isRetryOnFail=false, no more retry, stopping the test!
+xcode test exit code: 65
+xcode test failed, error: exit status 65
+```
+
+### 原因
+- UITestに何かを記述していたわけではないので、内容のエラーではない
+
+### 対策
+- xcode testステップにて`clean build`を毎回するように指定したらエラーがなくなった
+
 ## Tips
 
 ### Viewのマージン設定について
